@@ -1,0 +1,91 @@
+# render.yaml — Novice 3D Chess World production blueprint (Render.com)
+# Deploys: FastAPI web (512MB) + FastAPI analyzer worker (1GB, zero-torch
+# ONNX/Stockfish) + Colyseus rooms + Managed Postgres. novice-web goes to
+# Vercel (see novice-web/vercel.json). Create via Render dashboard:
+# "Blueprint" -> point at this repo; the internal secret is generated there.
+databases:
+  - name: novice-postgres
+    databaseName: novice_slice
+    postgresMajor: "16"
+    plan: basic-256mb
+
+services:
+  # ---------- FastAPI web (CRUD, BFF-facing routes, light internals) ----------
+  - type: web
+    name: novice-api
+    runtime: docker
+    dockerfilePath: ./fastapi/Dockerfile
+    dockerContext: ./fastapi
+    plan: starter          # 512 MB
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: novice-postgres
+          property: connectionString
+      - key: INTERNAL_SECRET
+        generateValue: true          # shared with rooms + analyzer via same value
+      - key: LIVEKIT_API_KEY
+        sync: false                  # set in dashboard (production voice)
+      - key: LIVEKIT_API_SECRET
+        sync: false
+      - key: STOCKFISH_PATH
+        value: /usr/games/stockfish
+      - key: ANALYZER_DEPTH
+        value: "12"
+      - key: SINGLE_PLY_DEPTH
+        value: "10"
+      - key: USCHESS_API_KEY
+        sync: false                  # US Chess v2 API key; unset -> DRY_RUN (BLOCKED_PENDING_USCHESS_API_KEY)
+      - key: NOVICE_CONTACT_UA
+        value: "Novice-Family-Chess/0.1 (parent-consent lookup; contact: support@novice.example)"
+
+  # ---------- FastAPI analyzer worker (ONNX maia2 + Stockfish, 1 GB) ----------
+  # Same zero-torch image; private service reachable only inside Render's
+  # network. Rooms pin heavy calls here via FASTAPI_ANALYZE_URL.
+  - type: pserv
+    name: novice-analyzer
+    runtime: docker
+    dockerfilePath: ./fastapi/Dockerfile
+    dockerContext: ./fastapi
+    plan: standard         # 1 GB — onnxruntime FP32 maia2 (85 MB) + Stockfish
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: novice-postgres
+          property: connectionString
+      - key: INTERNAL_SECRET
+        sync: false                  # paste the same value novice-api generated
+      - key: STOCKFISH_PATH
+        value: /usr/games/stockfish
+      - key: ANALYZER_DEPTH
+        value: "12"
+      - key: SINGLE_PLY_DEPTH
+        value: "10"
+      - key: USCHESS_API_KEY
+        sync: false                  # US Chess v2 API key; unset -> DRY_RUN (BLOCKED_PENDING_USCHESS_API_KEY)
+      - key: NOVICE_CONTACT_UA
+        value: "Novice-Family-Chess/0.1 (parent-consent lookup; contact: support@novice.example)"
+
+  # ---------- Colyseus authoritative rooms ----------
+  - type: web
+    name: novice-rooms
+    runtime: docker
+    dockerfilePath: ./novice-rooms/Dockerfile
+    dockerContext: ./novice-rooms
+    plan: starter
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: novice-postgres
+          property: connectionString
+      - key: INTERNAL_SECRET
+        sync: false                  # same value as novice-api
+      - key: FASTAPI_URL
+        value: https://novice-api.onrender.com
+      - key: FASTAPI_ANALYZE_URL
+        value: https://novice-analyzer.onrender.com
+      - key: TURF_ZONE_ID
+        sync: false                  # UUID of the Phase 1.5 park turf zone

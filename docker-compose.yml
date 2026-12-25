@@ -1,0 +1,111 @@
+# docker-compose.yml — Novice 3D Chess World, one-command playable local stack.
+#
+#   docker compose up --build
+#
+# then open http://localhost:3000/house?childId=<child-id>&name=Ada
+# (the demo seed creates guardian + child "Ada"; grab the child id from the
+# migrate service log or: docker compose exec db psql -U novice -d novice \
+#   -c "SELECT child_id, name FROM child_profiles;")
+#
+# Services: db (Postgres 16) -> migrate (001-007 SQL + demo seed + CC0 puzzle
+# slice, idempotent) -> api (FastAPI, zero-torch ONNX + distro Stockfish) ->
+# rooms (Colyseus) -> web (Next.js). LLM coaching runs DRY_RUN=1 (template
+# fallback) unless you export OPENROUTER_API_KEY; USCF ratings stay
+# DRY_RUN/BLOCKED_PENDING_USCHESS_API_KEY unless USCHESS_API_KEY is set.
+
+name: novice
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: novice
+      POSTGRES_PASSWORD: novice
+      POSTGRES_DB: novice
+    volumes:
+      - novice-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novice -d novice"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "54320:5432"   # host access for psql/pgadmin; services use the internal name
+
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.migrate
+    environment:
+      DATABASE_URL: postgresql://novice:novice@db:5432/novice
+    volumes:
+      - ./:/repo:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: ./fastapi
+    environment:
+      DATABASE_URL: postgresql://novice:novice@db:5432/novice
+      INTERNAL_SECRET: ${INTERNAL_SECRET:-novice-local-secret}
+      STOCKFISH_PATH: /usr/games/stockfish
+      ANALYZER_DEPTH: "12"
+      SINGLE_PLY_DEPTH: "10"
+      NOVICE_CONTACT_UA: "novice-local-compose (contact@example.invalid)"
+      # DRY_RUN by default: no keys in this repo — set in your shell to go live
+      USCHESS_API_KEY: ${USCHESS_API_KEY:-}          # unset -> BLOCKED_PENDING_USCHESS_API_KEY
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}    # unset -> DRY_RUN template fallback
+      LLM_DRY_RUN: "1"
+    volumes:
+      # missions.py resolves traps_verified.json at app_dir/../../db/seed/
+      - ./db/seed/traps_verified.json:/db/seed/traps_verified.json:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8000/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  rooms:
+    build:
+      context: ./novice-rooms
+    environment:
+      DATABASE_URL: postgresql://novice:novice@db:5432/novice
+      INTERNAL_SECRET: ${INTERNAL_SECRET:-novice-local-secret}
+      FASTAPI_URL: http://api:8000
+      TURF_ZONE_ID: 00000000-0000-4000-8000-000000000001
+      PORT: "2567"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "2567:2567"
+
+  web:
+    build:
+      context: ./novice-web
+      args:
+        # build-time inlined; ws:// scheme is preserved by the CSP derivation
+        NEXT_PUBLIC_ROOMS_URL: http://localhost:2567
+    environment:
+      # runtime, server-side BFF only (never shipped to the browser bundle)
+      FASTAPI_URL: http://api:8000
+      INTERNAL_SECRET: ${INTERNAL_SECRET:-novice-local-secret}
+      TURF_ZONE_ID: 00000000-0000-4000-8000-000000000001
+    depends_on:
+      api:
+        condition: service_started
+      rooms:
+        condition: service_started
+    ports:
+      - "3000:3000"
+
+volumes:
+  novice-pgdata:

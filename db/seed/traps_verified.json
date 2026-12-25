@@ -1,0 +1,93 @@
+[
+  {
+    "trap_id": "petrov-queen-trap",
+    "name": "Petrov Trap",
+    "eco": "C42",
+    "color": "white",
+    "watch_san": [
+      "e4",
+      "e5",
+      "Nf3",
+      "Nf6",
+      "Nxe5",
+      "Nxe4",
+      "Qe2",
+      "Nf6"
+    ],
+    "watch_uci": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "g8f6",
+      "f3e5",
+      "f6e4",
+      "d1e2",
+      "e4f6"
+    ],
+    "punish_fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+    "punish_uci": "e5c6",
+    "punish_san": "Nc6+",
+    "engine_eval_cp_mover": 591,
+    "verify_depth": 18,
+    "engine_note": "Sound and forcing: after the careless 3...Nxe4 4.Qe2, the natural-looking 4...Nf6?? walks into a discovered check that wins the queen. Black must instead play 4...Qe7.",
+    "source": "chess-coach data/traps.json (MIT (c) 2026)"
+  },
+  {
+    "trap_id": "damiano-defense-trap",
+    "name": "Damiano Defense Trap",
+    "eco": "C40",
+    "color": "white",
+    "watch_san": [
+      "e4",
+      "e5",
+      "Nf3",
+      "f6",
+      "Nxe5",
+      "fxe5"
+    ],
+    "watch_uci": [
+      "e2e4",
+      "e7e5",
+      "g1f3",
+      "f7f6",
+      "f3e5",
+      "f6e5"
+    ],
+    "punish_fen": "rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+    "punish_uci": "d1h5",
+    "punish_san": "Qh5+",
+    "engine_eval_cp_mover": 329,
+    "verify_depth": 18,
+    "engine_note": "2...f6?? is one of the most common beginner blunders; the knight sacrifice on e5 is completely sound and wins by force if Black recaptures.",
+    "source": "chess-coach data/traps.json (MIT (c) 2026)"
+  },
+  {
+    "trap_id": "scholars-mate",
+    "name": "Scholar's Mate",
+    "eco": "C20",
+    "color": "white",
+    "watch_san": [
+      "e4",
+      "e5",
+      "Bc4",
+      "Nc6",
+      "Qh5",
+      "Nf6"
+    ],
+    "watch_uci": [
+      "e2e4",
+      "e7e5",
+      "f1c4",
+      "b8c6",
+      "d1h5",
+      "g8f6"
+    ],
+    "punish_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "punish_uci": "h5f7",
+    "punish_san": "Qxf7#",
+    "engine_eval_cp_mover": 9999,
+    "verify_depth": 18,
+    "engine_note": "Objectively bad for White if Black defends accurately (the early queen sortie loses time), but below club level the four-move mate scores constantly because beginners develop the f6-knight and forget f7 is only defended by the king.",
+    "source": "chess-coach data/traps.json (MIT (c) 2026)"
+  }
+]

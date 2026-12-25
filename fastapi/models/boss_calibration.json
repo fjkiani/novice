@@ -1,0 +1,141 @@
+{
+  "K_T": 0.4258,
+  "K_tau": 0.05,
+  "fitted_at": "2026-12-25T15:08:39.835452+00:00",
+  "corpus": {
+    "source": "lichess_db_standard_rated_2026-11 (CC0-1.0, Lichess)",
+    "license": "CC0-1.0",
+    "time_controls": [
+      "rapid",
+      "classical"
+    ],
+    "selection": "both players < 1100 (Glicko-2 floor 400; continuous regression per user directive \u2014 no bucket hard floor)",
+    "n_games_total": 21136
+  },
+  "fit_method": "per-band 2-D grid (T x top-p tau) minimizing mean KL(human||model) = -log p_model(played move); then least-squares regression of T_b and tau_b vs band Elo through the identity point (frac=0 -> T=1, tau=1)",
+  "grid": {
+    "T": [
+      1.0,
+      1.25,
+      1.5,
+      1.75,
+      2.0,
+      2.25,
+      2.5,
+      2.75,
+      3.0,
+      3.25,
+      3.5,
+      3.75,
+      4.0
+    ],
+    "tau": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ]
+  },
+  "bands": {
+    "400-599": {
+      "elo_range": [
+        400,
+        599
+      ],
+      "n_games": 1385,
+      "n_positions": 400,
+      "band_mid_elo": 499,
+      "frac_to_identity": 0.7512,
+      "T_fit": 1.25,
+      "tau_fit": 0.5,
+      "cross_entropy_nats": 1.5014,
+      "kl_bits": 2.166,
+      "sparse": false
+    },
+    "600-799": {
+      "elo_range": [
+        600,
+        799
+      ],
+      "n_games": 5232,
+      "n_positions": 400,
+      "band_mid_elo": 699,
+      "frac_to_identity": 0.5012,
+      "T_fit": 1.25,
+      "tau_fit": 0.5,
+      "cross_entropy_nats": 1.204,
+      "kl_bits": 1.737,
+      "sparse": false
+    },
+    "800-999": {
+      "elo_range": [
+        800,
+        999
+      ],
+      "n_games": 10469,
+      "n_positions": 400,
+      "band_mid_elo": 899,
+      "frac_to_identity": 0.2512,
+      "T_fit": 1.25,
+      "tau_fit": 0.5,
+      "cross_entropy_nats": 0.9725,
+      "kl_bits": 1.403,
+      "sparse": false
+    },
+    "1000-1099": {
+      "elo_range": [
+        1000,
+        1099
+      ],
+      "n_games": 4050,
+      "n_positions": 400,
+      "band_mid_elo": 1049,
+      "frac_to_identity": 0.0638,
+      "T_fit": 1.0,
+      "tau_fit": 0.5,
+      "cross_entropy_nats": 0.9864,
+      "kl_bits": 1.4231,
+      "sparse": false
+    }
+  },
+  "regression": {
+    "K_T": {
+      "K": 0.4258,
+      "residuals": [
+        -0.0699,
+        0.0365,
+        0.143,
+        -0.0271
+      ],
+      "residual_rms": 0.0828,
+      "r2": 0.4152
+    },
+    "K_tau": {
+      "K": -0.8878,
+      "residuals": [
+        0.1669,
+        -0.055,
+        -0.2769,
+        -0.4434
+      ],
+      "residual_rms": 0.2758,
+      "r2": null
+    },
+    "identity_point": "T=1, tau=1 at E>=1100 (pinned)",
+    "clamped": {
+      "K_T": 0.4258,
+      "K_tau": 0.05
+    },
+    "bands_used": 4
+  },
+  "pin_fallback": {
+    "K_T": 1.0,
+    "K_tau": 0.5
+  }
+}

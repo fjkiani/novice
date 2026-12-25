@@ -1,0 +1,11 @@
+# novice fastapi - PRODUCTION requirements. ZERO torch: the boss AI runs on
+# the FP32 ONNX artifact (models/maia2_rapid_fp32.onnx, built offline by
+# scripts/export_maia2_onnx.py); torch is build-time-only and MUST NOT be
+# installed in the production image. Versions pinned to the EXACT set the
+# acceptance suite (fastapi/tests/test_acceptance.py, 8/8) ran against.
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+onnxruntime==1.32.0
+chess==2.0.0
+psycopg[binary]==3.3.11
+pyjwt==2.15.1

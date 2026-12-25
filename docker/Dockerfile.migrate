@@ -1,0 +1,6 @@
+# docker/Dockerfile.migrate — one-shot migration + seed runner for compose.
+FROM python:3.12-slim
+RUN pip install --no-cache-dir "psycopg[binary]==3.3.11"
+WORKDIR /repo
+# compose mounts the repo root at /repo
+CMD ["python", "scripts/compose_migrate.py"]

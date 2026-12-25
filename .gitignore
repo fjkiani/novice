@@ -1,0 +1,15 @@
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+novice_venv/
+*.log
+screenshots/
+playwright-report/
+test-results/
+.pgdata/
+pgtmp/
+.env
+.env.*
+!.env.example
