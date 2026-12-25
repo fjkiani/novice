@@ -1,9 +1,14 @@
 # deploy/Dockerfile.rooms — Railway wrapper (build context = repo root).
 # Same Colyseus worker as novice-rooms/Dockerfile; paths prefixed.
+# git + insteadOf: colyseus 0.16 depends on uWebSockets.js from GitHub, and
+# the lockfile resolves it git+ssh — rewrite to https for a keyless build.
 FROM node:22-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/* \
+ && git config --global url."https://github.com/".insteadOf "git+ssh://git@github.com/"
 WORKDIR /app
 COPY novice-rooms/package.json ./
-RUN npm install
+COPY novice-rooms/package-lock.json ./
+RUN npm ci
 COPY novice-rooms/src/ ./src/
 COPY novice-rooms/tsconfig.json ./
 ENV PORT=2567
