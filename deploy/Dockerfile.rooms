@@ -1,0 +1,11 @@
+# deploy/Dockerfile.rooms — Railway wrapper (build context = repo root).
+# Same Colyseus worker as novice-rooms/Dockerfile; paths prefixed.
+FROM node:22-slim
+WORKDIR /app
+COPY novice-rooms/package.json ./
+RUN npm install
+COPY novice-rooms/src/ ./src/
+COPY novice-rooms/tsconfig.json ./
+ENV PORT=2567
+EXPOSE 2567
+CMD ["npx", "tsx", "src/index.ts"]

@@ -1,0 +1,12 @@
+# deploy/Dockerfile.migrate — one-shot DB bootstrap on Railway.
+# Runs scripts/compose_migrate.py against DATABASE_URL, then idles so the
+# Railway service stays healthy; safe to restart (idempotent, ledger-tracked).
+FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir "psycopg[binary]==3.3.11"
+WORKDIR /app
+COPY db /app/db
+COPY scripts /app/scripts
+COPY novice-web/e2e/seed.sql /app/novice-web/e2e/seed.sql
+COPY deploy/idle.py /app/deploy/idle.py
+CMD ["python", "-c", "import subprocess,sys; r=subprocess.run([sys.executable,'scripts/compose_migrate.py']); sys.exit(r.returncode) if r.returncode else exec(open('/app/deploy/idle.py').read())"]
