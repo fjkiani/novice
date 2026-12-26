@@ -1,0 +1,113 @@
+{
+ "frame": {
+  "origin": "Bryant Park",
+  "lat0": 40.7536,
+  "lon0": -73.9832,
+  "convention": "x=east(m), z=south(m); north = -z; heading = compass deg east of north",
+  "note": "re-projected 2026-12-26 (reproject_5a.py) from naive equirectangular to the corridor-locked meridian-series frame; kx=1.317503 kz=0.998689"
+ },
+ "provenance": {
+  "axis_5av": "least-squares fit through 10 real M5 SB 5 AV/W xx ST stop coords (bus_stops_M5_M104_corridor.csv, MTA bzwk-3hb4); bearing 29.0 deg; road-center scan of real footprints 5zhs-2jue washington_sq slice gives x = -0.5244*z + 138.5 (ENU), bearing 27.7 deg, max residual 4.2 m",
+  "bikes": "curb beside real i9wp-a4ja 8 St-NYU R21 stair entrance coords",
+  "lights": "pole at real M5 SB stop coords (5 AV/W 36 ST, 5 AV/W 44 ST, 5 AV/W 52 ST from bus_stops_M5_M104_corridor.csv), offset 5 m west (near-right curb corner of the southbound approach)",
+  "phase5a_rework": "reproject_5a.py's anisotropic scale left the original curb placements inside building AABBs (cab_0 1.3 m from a wall -> collision dead-stop; cab_1-3 fully inside footprints). New positions sit on the re-projected 5 Av road centerline (this file's axis_5av fit transformed by kx=1.317503, kz=0.998689: x = -0.69207*z + 182.47, bearing 34.7 deg E of N), each verified against the shipped chunk boxes (public/geodata/corridor) for >=2.6 m Chebyshev clearance and >=25 m collision runway along the avenue in both directions (scripts/nyc_build/place_cabs.py)."
+ },
+ "vehicles": [
+  {
+   "id": "cab_0",
+   "kind": "cab",
+   "pos": [
+    -1468.2,
+    2375.0
+   ],
+   "headingDeg": 34.7,
+   "curbClearanceM": 5.9,
+   "source": "5 Av curb (fit through real footprint road-center scan)"
+  },
+  {
+   "id": "cab_1",
+   "kind": "cab",
+   "pos": [
+    -1453.2,
+    2349.0
+   ],
+   "headingDeg": 34.7,
+   "curbClearanceM": 3.8,
+   "source": "5 Av curb (fit through real footprint road-center scan)"
+  },
+  {
+   "id": "cab_2",
+   "kind": "cab",
+   "pos": [
+    -1406.21,
+    2297.0
+   ],
+   "headingDeg": 34.7,
+   "curbClearanceM": 5.7,
+   "source": "5 Av curb (fit through real footprint road-center scan)"
+  },
+  {
+   "id": "cab_3",
+   "kind": "cab",
+   "pos": [
+    -1373.07,
+    2252.0
+   ],
+   "headingDeg": 34.7,
+   "curbClearanceM": 5.5,
+   "source": "5 Av curb (fit through real footprint road-center scan)"
+  },
+  {
+   "id": "bike_0",
+   "kind": "bike",
+   "pos": [
+    -1060.68,
+    2550.65
+   ],
+   "headingDeg": 22.2,
+   "source": "parked beside i9wp-a4ja 8 St-NYU R21 stair at 40.730657,-73.992747"
+  },
+  {
+   "id": "bike_1",
+   "kind": "bike",
+   "pos": [
+    -1049.91,
+    2536.98
+   ],
+   "headingDeg": 22.2,
+   "source": "parked beside i9wp-a4ja 8 St-NYU R21 stair at 40.73078,-73.99265"
+  }
+ ],
+ "lights": [
+  {
+   "id": "5 AV/W 36 ST",
+   "crossStreet": "5 AV/W 36 ST",
+   "pos": [
+    -86.69,
+    458.37
+   ],
+   "headingDeg": 29.0,
+   "source": "M5 SB stop 5 AV/W 36 ST at 40.749477,-73.983921 (bus_stops_M5_M104_corridor.csv)"
+  },
+  {
+   "id": "5 AV/W 44 ST",
+   "crossStreet": "5 AV/W 44 ST",
+   "pos": [
+    352.71,
+    -141.19
+   ],
+   "headingDeg": 29.0,
+   "source": "M5 SB stop 5 AV/W 44 ST at 40.75487,-73.979966 (bus_stops_M5_M104_corridor.csv)"
+  },
+  {
+   "id": "5 AV/W 52 ST",
+   "crossStreet": "5 AV/W 52 ST",
+   "pos": [
+    759.34,
+    -703.06
+   ],
+   "headingDeg": 29.0,
+   "source": "M5 SB stop 5 AV/W 52 ST at 40.759924,-73.976306 (bus_stops_M5_M104_corridor.csv)"
+  }
+ ]
+}

@@ -45,10 +45,18 @@ export function ArcadeShell({ theme, badge, childId, coinsKey, children, backLab
     <main data-arcade-theme={theme} style={{
       height: "100dvh", overflow: "hidden", background: BG[theme], display: "flex", flexDirection: "column",
       font: "16px 'Liberation Sans', sans-serif", color: "#eef2fb",
+      // iOS Safari: keep the nav clear of the top edge / notch area (the
+      // reported "clipped top nav" on /missions — iPad Safari rounds the
+      // viewport top; without the inset the bar can render under it)
+      paddingTop: "env(safe-area-inset-top, 0px)",
+      paddingLeft: "env(safe-area-inset-left, 0px)",
+      paddingRight: "env(safe-area-inset-right, 0px)",
+      boxSizing: "border-box",
     }}>
       <header data-testid="arcade-topbar" style={{
         flex: "0 0 auto", display: "flex", alignItems: "center", justifyContent: "space-between",
         padding: "10px 18px", background: "#0008", borderBottom: `2px solid ${t.glow}66`,
+        minHeight: 55,
       }}>
         {onBack
           ? <button data-testid="arcade-back" onClick={onBack} style={backStyle(t.glow)}>&larr; {backLabel}</button>

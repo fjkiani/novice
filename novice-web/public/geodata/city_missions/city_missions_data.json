@@ -1,0 +1,305 @@
+{
+ "_provenance": {
+  "schools": "NYC Open Data 5zhs-... wg9x-4ke6 \"2019-2020 School Locations\" (data.cityofnewyork.us), saved payload sources/nyc_apis/pois/schools_manhattan_elem_middle_wg9x-4ke6.json; 5 campuses nearest the corridor spine, deduped by location_code",
+  "puzzles": "db/seed/lichess_puzzles_2000.csv \u2014 Lichess puzzle database CC0-1.0 slice (knightEndgame for Cab Dispatch; mateIn1 <=800 for school banners), engine-checked by Lichess",
+  "traps": "db/seed/traps_verified.json \u2014 chess-coach data/traps.json (MIT (c) 2026), Stockfish-verified at depth 18 by scripts/verify_traps.py",
+  "anchors": "Mission anchors use SYNTHESIS.md-verified MTA station coordinates (14 St-Union Sq 635/L03/R20; W 4 St-Wash Sq A32/D20)",
+  "attribution": "\u00a9 NYC Open Data (wg9x-4ke6); Lichess puzzles CC0-1.0; chess-coach traps MIT",
+  "enu_origin": {
+   "lat": 40.7536,
+   "lon": -73.9832,
+   "note": "world x = ENU east, world z = -ENU north (walk.ts convention: w key = z-)"
+  },
+  "reprojected": "2026-12-26 scripts/nyc_build/reproject_5a.py: enu fields re-projected from the raw lat/lon in this file with the corridor-locked meridian-series projection (build_corridor.py constants)"
+ },
+ "schools": [
+  {
+   "school_id": "M041",
+   "location_name": "P.S. 041 Greenwich Village",
+   "address": "116 WEST  11 STREET",
+   "lat": 40.73545,
+   "lon": -73.999094,
+   "grades_final_text": "PK,0K,01,02,03,04,05",
+   "location_category_description": "Elementary",
+   "enu": {
+    "x": -1763.87,
+    "z": 2015.54
+   }
+  },
+  {
+   "school_id": "M174",
+   "location_name": "Success Academy Union Square (Manhattan 1)",
+   "address": "40 IRVING PLACE",
+   "lat": 40.735361,
+   "lon": -73.987064,
+   "grades_final_text": "0K,01,02,03,04,05,06,07,08,09,10,11,12",
+   "location_category_description": "K-8",
+   "enu": {
+    "x": -428.82,
+    "z": 2025.43
+   }
+  },
+  {
+   "school_id": "M340",
+   "location_name": "Sixth Avenue Elementary School",
+   "address": "590 SIXTH AVENUE",
+   "lat": 40.739145,
+   "lon": -73.995534,
+   "grades_final_text": "0K,01,02,03,04,05",
+   "location_category_description": "Elementary",
+   "enu": {
+    "x": -1368.79,
+    "z": 1605.22
+   }
+  },
+  {
+   "school_id": "M347",
+   "location_name": "The 47 American Sign Language & English Lower Scho",
+   "address": "223 EAST 23 STREET",
+   "lat": 40.738374,
+   "lon": -73.981329,
+   "grades_final_text": "PK,0K,01,02,03,04,05,06,07,08",
+   "location_category_description": "K-8",
+   "enu": {
+    "x": 207.64,
+    "z": 1690.83
+   }
+  },
+  {
+   "school_id": "M442",
+   "location_name": "Ballet Tech, NYC Public School for Dance",
+   "address": "890 BROADWAY",
+   "lat": 40.738521,
+   "lon": -73.989481,
+   "grades_final_text": "04,05,06,07,08",
+   "location_category_description": "K-8",
+   "enu": {
+    "x": -697.05,
+    "z": 1674.51
+   }
+  }
+ ],
+ "knight_tour": {
+  "anchor": {
+   "label": "Knight's Tour Cab Dispatch \u2014 14 St-Union Sq",
+   "station": "14 St-Union Sq",
+   "lat": 40.734673,
+   "lon": -73.989951,
+   "enu": {
+    "x": -749.21,
+    "z": 2101.83
+   }
+  },
+  "puzzles": [
+   {
+    "puzzle_id": "08dpJ",
+    "fen_before": "5k2/4n1p1/p1p2pP1/N1Pp3P/1P1K4/8/1P6/8 w - - 4 54",
+    "setup_move_uci": "a5c6",
+    "solution_uci": [
+     "e7c6",
+     "d4d5",
+     "c6b4"
+    ],
+    "rating": 840,
+    "themes": "crushing endgame hangingPiece knightEndgame master short",
+    "game_url": "https://lichess.org/game/0WMd6WSS#107"
+   },
+   {
+    "puzzle_id": "0GEPS",
+    "fen_before": "8/5k2/8/1p6/3P1P2/2PN4/1n2p1K1/8 w - - 1 46",
+    "setup_move_uci": "g2f2",
+    "solution_uci": [
+     "b2d3",
+     "f2e2",
+     "d3f4"
+    ],
+    "rating": 1046,
+    "themes": "crushing endgame hangingPiece knightEndgame short",
+    "game_url": "https://lichess.org/game/RmsBZcSB#91"
+   },
+   {
+    "puzzle_id": "075kl",
+    "fen_before": "8/p6p/1p1k4/1P1pppP1/N6P/5N2/3K1Pn1/8 w - - 2 37",
+    "setup_move_uci": "d2d3",
+    "solution_uci": [
+     "e5e4",
+     "d3d4",
+     "e4f3"
+    ],
+    "rating": 1121,
+    "themes": "advantage endgame fork knightEndgame short",
+    "game_url": "https://lichess.org/game/ww9vd0XG#73"
+   }
+  ],
+  "boost_seconds": 60,
+  "speed_multiplier": 1.6,
+  "coins": 20
+ },
+ "dashboard_trap": {
+  "anchor": {
+   "label": "Dashboard Trap Turbo \u2014 W 4 St-Wash Sq",
+   "station": "W 4 St-Wash Sq",
+   "lat": 40.732338,
+   "lon": -74.000495,
+   "enu": {
+    "x": -1919.35,
+    "z": 2361.13
+   }
+  },
+  "traps": [
+   {
+    "trap_id": "petrov-queen-trap",
+    "name": "Petrov Trap",
+    "eco": "C42",
+    "color": "white",
+    "watch_san": [
+     "e4",
+     "e5",
+     "Nf3",
+     "Nf6",
+     "Nxe5",
+     "Nxe4",
+     "Qe2",
+     "Nf6"
+    ],
+    "watch_uci": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "g8f6",
+     "f3e5",
+     "f6e4",
+     "d1e2",
+     "e4f6"
+    ],
+    "punish_fen": "rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R w KQkq - 2 5",
+    "punish_uci": "e5c6",
+    "punish_san": "Nc6+",
+    "engine_eval_cp_mover": 591,
+    "verify_depth": 18,
+    "engine_note": "Sound and forcing: after the careless 3...Nxe4 4.Qe2, the natural-looking 4...Nf6?? walks into a discovered check that wins the queen. Black must instead play 4...Qe7.",
+    "source": "chess-coach data/traps.json (MIT (c) 2026)"
+   },
+   {
+    "trap_id": "damiano-defense-trap",
+    "name": "Damiano Defense Trap",
+    "eco": "C40",
+    "color": "white",
+    "watch_san": [
+     "e4",
+     "e5",
+     "Nf3",
+     "f6",
+     "Nxe5",
+     "fxe5"
+    ],
+    "watch_uci": [
+     "e2e4",
+     "e7e5",
+     "g1f3",
+     "f7f6",
+     "f3e5",
+     "f6e5"
+    ],
+    "punish_fen": "rnbqkbnr/pppp2pp/8/4p3/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 4",
+    "punish_uci": "d1h5",
+    "punish_san": "Qh5+",
+    "engine_eval_cp_mover": 329,
+    "verify_depth": 18,
+    "engine_note": "2...f6?? is one of the most common beginner blunders; the knight sacrifice on e5 is completely sound and wins by force if Black recaptures.",
+    "source": "chess-coach data/traps.json (MIT (c) 2026)"
+   },
+   {
+    "trap_id": "scholars-mate",
+    "name": "Scholar's Mate",
+    "eco": "C20",
+    "color": "white",
+    "watch_san": [
+     "e4",
+     "e5",
+     "Bc4",
+     "Nc6",
+     "Qh5",
+     "Nf6"
+    ],
+    "watch_uci": [
+     "e2e4",
+     "e7e5",
+     "f1c4",
+     "b8c6",
+     "d1h5",
+     "g8f6"
+    ],
+    "punish_fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "punish_uci": "h5f7",
+    "punish_san": "Qxf7#",
+    "engine_eval_cp_mover": 9999,
+    "verify_depth": 18,
+    "engine_note": "Objectively bad for White if Black defends accurately (the early queen sortie loses time), but below club level the four-move mate scores constantly because beginners develop the f6-knight and forget f7 is only defended by the king.",
+    "source": "chess-coach data/traps.json (MIT (c) 2026)"
+   }
+  ],
+  "express_flag": "express_unlocked",
+  "coins": 40
+ },
+ "school_banner": {
+  "coins": 25,
+  "puzzles": [
+   {
+    "puzzle_id": "05qB7",
+    "fen_before": "2r1k3/b4p2/4p1p1/8/P2P4/8/6PP/1Bq1R2K w - - 0 43",
+    "setup_move_uci": "e1c1",
+    "solution_uci": [
+     "c8c1"
+    ],
+    "rating": 405,
+    "themes": "backRankMate endgame mate mateIn1 oneMove",
+    "game_url": "https://lichess.org/game/FFwVWNhS#85"
+   },
+   {
+    "puzzle_id": "01y4n",
+    "fen_before": "3rk1nr/p4pp1/2p4p/1p2b3/6b1/1P3N2/1PP2PPP/RNB1K2R w KQk - 0 13",
+    "setup_move_uci": "f3e5",
+    "solution_uci": [
+     "d8d1"
+    ],
+    "rating": 408,
+    "themes": "mate mateIn1 middlegame oneMove operaMate",
+    "game_url": "https://lichess.org/game/XlfwWati#25"
+   },
+   {
+    "puzzle_id": "00QOp",
+    "fen_before": "4r3/pp2rkp1/2p5/P2p2pP/R4bP1/2NQ4/1PP2P2/3Kq2R w - - 3 25",
+    "setup_move_uci": "h1e1",
+    "solution_uci": [
+     "e7e1"
+    ],
+    "rating": 411,
+    "themes": "mate mateIn1 middlegame oneMove pillsburysMate",
+    "game_url": "https://lichess.org/game/7puRAwZg#49"
+   },
+   {
+    "puzzle_id": "0L2Y9",
+    "fen_before": "2kr4/1pp2p2/p1n1p3/4P1N1/7p/4P2P/Pq3PPB/2Q3K1 w - - 0 24",
+    "setup_move_uci": "c1b2",
+    "solution_uci": [
+     "d8d1"
+    ],
+    "rating": 416,
+    "themes": "backRankMate endgame mate mateIn1 oneMove",
+    "game_url": "https://lichess.org/game/zR9Qd0Fk#47"
+   },
+   {
+    "puzzle_id": "0OA2V",
+    "fen_before": "r4rk1/ppp3p1/3p3p/1P2p3/P3P2R/2BP4/2P3NP/R4q1K w - - 0 26",
+    "setup_move_uci": "a1f1",
+    "solution_uci": [
+     "f8f1"
+    ],
+    "rating": 428,
+    "themes": "backRankMate endgame mate mateIn1 oneMove",
+    "game_url": "https://lichess.org/game/XPZQ8VnG#51"
+   }
+  ]
+ }
+}

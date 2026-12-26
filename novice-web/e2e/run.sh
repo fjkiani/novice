@@ -37,9 +37,10 @@ $P -f /workspace/novice/db/sql/004_puzzles.sql
 $P -f /workspace/novice/db/sql/005_uscf.sql
 $P -f /workspace/novice/db/sql/006_mastery_and_llm.sql
 $P -f /workspace/novice/db/sql/007_phase4c.sql
+$P -f /workspace/novice/db/sql/008_city_missions.sql
 $P -f e2e/seed.sql
 DATABASE_URL="$DATABASE_URL" /workspace/novice_venv/bin/python /workspace/novice/scripts/seed_lichess_cc0.py
-echo "[run.sh] clean-slate DB ready (001-007+seed+puzzles)"
+echo "[run.sh] clean-slate DB ready (001-008+seed+puzzles)"
 
 # 1. FastAPI (zero-torch worker) on :8000
 /workspace/novice_venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 \

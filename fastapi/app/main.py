@@ -948,6 +948,11 @@ app.include_router(mastery_router)
 app.include_router(missions_router)
 app.include_router(coach_router)
 
+# --- Phase 5A: city missions (real DOE school campuses, /city world) -----------
+from city_missions import router as city_missions_router  # noqa: E402
+
+app.include_router(city_missions_router)
+
 
 @app.get("/internal/missions/run/{run_id}", dependencies=GUARD)
 def mission_run_diagnostics(run_id: str) -> dict:
