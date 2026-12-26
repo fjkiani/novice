@@ -12,6 +12,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY fastapi/app/ ./app/
 COPY fastapi/models/maia2_rapid_fp32.onnx ./models/maia2_rapid_fp32.onnx
 COPY fastapi/models/boss_calibration.json ./models/boss_calibration.json
+# traps_verified.json: missions.py resolves it at <app>/../../db/seed/ -> /db/seed
+COPY db/seed/traps_verified.json /db/seed/traps_verified.json
 ENV PYTHONPATH=/app:/app/app
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD curl -sf http://localhost:8000/healthz || exit 1
