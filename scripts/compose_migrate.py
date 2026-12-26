@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """compose_migrate.py — one-shot DB bootstrap for `docker compose up`.
 
-Applies db/sql/*.sql in lexical order (001..007), then the demo seed
+Applies db/sql/*.sql in lexical order (001..008), then the demo seed
 (novice-web/e2e/seed.sql: guardian + child Ada + a blunder fixture) and the
 CC0 Lichess puzzle slice. All steps are idempotent (ON CONFLICT DO NOTHING /
 guarded), so compose restarts are safe.
@@ -56,7 +56,7 @@ def main() -> int:
     r = subprocess.run([sys.executable, os.path.join(REPO, "scripts", "seed_lichess_cc0.py")])
     if r.returncode != 0:
         return r.returncode
-    print("[migrate] DONE — schema 001-007 + demo seed + puzzles ready")
+    print("[migrate] DONE — schema 001-008 + demo seed + puzzles ready")
     return 0
 
 

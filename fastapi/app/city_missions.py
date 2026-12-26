@@ -44,10 +44,24 @@ MISSION_KEYS = ("knights_tour_cab", "dashboard_trap_turbo")
 
 # Single source of truth shared with the browser (missionData.ts). Same
 # relative-read pattern as missions.py's TRAPS_SEED.
-CITY_DATA_PATH = os.environ.get(
-    "CITY_MISSIONS_DATA",
-    os.path.join(os.path.dirname(__file__), "..", "..", "novice-web", "public",
-                 "geodata", "city_missions", "city_missions_data.json"))
+def _city_data_path() -> str:
+    env = os.environ.get("CITY_MISSIONS_DATA")
+    if env:
+        return env
+    here = os.path.dirname(__file__)
+    candidates = (
+        os.path.join(here, "..", "..", "novice-web", "public",
+                     "geodata", "city_missions", "city_missions_data.json"),
+        "/novice-web/public/geodata/city_missions/city_missions_data.json",
+        "/app/novice-web/public/geodata/city_missions/city_missions_data.json",
+    )
+    for path in candidates:
+        if os.path.exists(path):
+            return path
+    return candidates[0]
+
+
+CITY_DATA_PATH = _city_data_path()
 
 
 def _guard(request: Request) -> None:
